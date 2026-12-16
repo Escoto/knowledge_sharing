@@ -3,12 +3,18 @@
   "name": "knowledge-sharing",
   "description": "Skills that help engineers share knowledge with clear, simple documentation.",
   "owner": {
-    "name": "Rafael Escoto"
+    "name": "Rafael Escoto",
+    "url": "https://www.escoto.dev"
   },
   "plugins": [
     {
       "name": "knowledge-sharing",
       "description": "Write clean, print-ready how-to guides for engineers in ASD-STE100 Simplified Technical English.",
+      "author": {
+        "name": "Rafael Escoto",
+        "url": "https://www.escoto.dev"
+      },
+      "homepage": "https://github.com/Escoto/knowledge_sharing",
       "source": "./",
       "category": "documentation"
     }
