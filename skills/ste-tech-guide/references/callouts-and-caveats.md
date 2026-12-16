@@ -25,8 +25,8 @@ Ask these questions in this order. Stop at the first "yes".
 | 6 | Is it a limit, a default or a type of the feature? | A bullet in the **Rules** section. |
 | 7 | Is it useful background, but the reader can do the task without it? | Normal text. Use an **Info** panel (blue `i`) only if the text interrupts the flow. |
 
-**Limit the panels.** Use a maximum of two panels in one section. When a page has many panels, the
-reader stops reading them. If a section needs three, it is too long, or some panels are Rules bullets.
+Use panels where the reader needs to notice a condition or consequence. Put routine facts in
+the steps or in Rules so that the warnings stand out.
 
 ## 2. How to write a panel
 

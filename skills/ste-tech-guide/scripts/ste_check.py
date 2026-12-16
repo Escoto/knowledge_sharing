@@ -8,8 +8,8 @@ Reports:
   - sentences that are too long (20 words in procedure steps, 25 in other text)
   - likely passive voice
   - words that have a simpler STE-style replacement
-  - a length report per section (words, code block lines, diagram steps, procedure steps,
-    panels), checked against the length budget in SKILL.md
+  - size information per section (words, code block lines, template flow nodes, procedure steps,
+    panels) for reference
 
 Text in <code>, <pre>, <style> and <script> is not checked for STE, because technical names stay
 as they are. HTML comments are ignored. This is a helper, not a full STE checker. Decide on each item.
@@ -24,13 +24,6 @@ from pathlib import Path
 PROCEDURE_LIMIT = 20
 DESCRIPTIVE_LIMIT = 25
 
-# Length budget (see "Length budget" in SKILL.md)
-GUIDE_WORDS_MAX = 900
-SECTION_WORDS_MAX = 250
-CODE_LINES_MAX = 15
-FLOW_STEPS_MAX = 5
-PROCEDURE_STEPS_MAX = 8
-PANELS_PER_SECTION_MAX = 2
 WORDS_PER_MINUTE = 200
 
 WORD_SWAPS = {
@@ -179,38 +172,19 @@ def report(title, items):
         print(f"  - {item}")
 
 
-def length_report(sections: list[Section]) -> list[str]:
-    print("\n== Length report")
+def length_report(sections: list[Section]) -> None:
+    print("\n== Size information (for reference)")
     print(f"  {'Section':<44} {'Words':>5} {'Code lines':>12} {'Flow':>5} {'Steps':>5} {'Panels':>6}")
-    over = []
     for s in sections:
         if not (s.words or s.code_blocks or s.flow_steps or s.procedure_steps or s.panels):
             continue
         code = ",".join(str(n) for n in s.code_blocks) or "-"
         print(f"  {s.title[:44]:<44} {s.words:>5} {code:>12} {s.flow_steps or '-':>5} {s.procedure_steps or '-':>5} {s.panels or '-':>6}")
-        if s.title == "(header)":
-            continue
-        if s.words > SECTION_WORDS_MAX:
-            over.append(f"'{s.title}': {s.words} words > {SECTION_WORDS_MAX}. Cut, or split the section.")
-        for n in s.code_blocks:
-            if n > CODE_LINES_MAX:
-                over.append(f"'{s.title}': code block of {n} lines > {CODE_LINES_MAX}. Show only the changed lines and 2-3 context lines.")
-        if s.flow_steps > FLOW_STEPS_MAX:
-            over.append(f"'{s.title}': diagram with {s.flow_steps} steps > {FLOW_STEPS_MAX}. Merge small steps, leave out optional steps.")
-        if s.procedure_steps > PROCEDURE_STEPS_MAX:
-            over.append(f"'{s.title}': {s.procedure_steps} procedure steps > {PROCEDURE_STEPS_MAX}. Merge steps, or split the guide.")
-        if s.panels > PANELS_PER_SECTION_MAX:
-            over.append(f"'{s.title}': {s.panels} panels > {PANELS_PER_SECTION_MAX}. Move some to Rules bullets or steps.")
 
     total = sum(s.words for s in sections)
     minutes = total / WORDS_PER_MINUTE
     code_lines = sum(sum(s.code_blocks) for s in sections)
     print(f"\n  Total: {total} words (not counting code), about {minutes:.1f} min of reading, {code_lines} code lines.")
-    print(f"  Budget: 600-{GUIDE_WORDS_MAX} words, about 5 min.")
-    if total > GUIDE_WORDS_MAX:
-        over.insert(0, f"Whole guide: {total} words > {GUIDE_WORDS_MAX}. Do a cut pass, or split into two guides.")
-    report("Over the length budget", over)
-    return over
 
 
 def main() -> None:
@@ -242,8 +216,8 @@ def main() -> None:
     report("Long sentences", long_items)
     report("Possible passive voice", passive_items)
     report("Words to replace", word_items)
-    over = length_report(parser.sections)
-    total = len(long_items) + len(word_items) + len(over)
+    length_report(parser.sections)
+    total = len(long_items) + len(word_items)
     print(f"\n{total} item(s) to fix, {len(passive_items)} passive item(s) to review.")
 
 

@@ -7,7 +7,7 @@ The skills write documentation that is correct, simple to read, and ready to pri
 
 | Skill | What it does |
 |---|---|
-| [`ste-tech-guide`](skills/ste-tech-guide/SKILL.md) | Writes a how-to guide for a feature or a config change, in [ASD-STE100](https://www.asd-ste100.org) Simplified Technical English. The output is a clean, wiki-style HTML page that you preview, then export to PDF. The skill has a recommended style, and it can use your own styling. It includes a vertical flow diagram that explains the order of the steps. |
+| [`ste-tech-guide`](skills/ste-tech-guide/SKILL.md) | Writes a guide in [ASD-STE100](https://www.asd-ste100.org) Simplified Technical English. A small change can use a short example. A complex process can use a longer procedure with diagrams that show decisions and retries. Review the explanation in HTML, then export the approved page to PDF. Use the recommended style or your own. |
 
 ## Install
 

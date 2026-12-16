@@ -79,11 +79,8 @@ These rules make the page easy to read and make the PDF correct. Keep them in ev
 - A long procedure step can split across pages, but its code block stays whole. The first
   paragraph of a step stays with what comes after it (`ol.steps > li > p:first-child { break-after: avoid; }`).
 - Headings stay with the text after them (`break-after: avoid`).
-- Put the heading, the intro sentence and the diagram of the "how it works" section in one
-  `<div class="keep">` (`break-inside: avoid`). Then the diagram never leaves its heading alone at
-  the bottom of a page.
-- In print, the diagram arrows are 16 px high (`.flow-arrow { height: 16px; }`), so a 5-step
-  diagram and its heading fit on one page.
+- Use `.keep` for a heading and a compact diagram. If a diagram spans pages, group it into
+  readable views and label where each path continues. Keep labels large enough to read.
 - `@page { size: A4; }` with margins, and `print-color-adjust: exact`, so that the colors print.
 - The sections run on, one after the other. This is the default, because in a real guide a page break
   before each section left half-empty pages and made the PDF much longer.

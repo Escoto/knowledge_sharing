@@ -1,7 +1,8 @@
 <!doctype html>
 <!--
   STE tech guide template: the recommended style (a clean, wiki-style page).
-  Copy this file, replace the sample content, and delete the components you do not use.
+  Choose the components that explain the task. This sample illustrates a sequence.
+  Omit the diagram for a simple change or replace it when the process branches or repeats.
   To use a different look, change the CSS variables in :root first.
   See references/page-style.md for the rules that every style must keep.
   Keep the header clean: title + "Created By <name>" only. No logo bar, breadcrumbs,
@@ -158,8 +159,7 @@
     a { color: var(--text); text-decoration: none; }
     /* Sections run on, so the PDF has no half-empty pages. Panels, tables, code blocks
        and .keep blocks do not split. A long procedure step can split.
-       Compact diagram in print: shorter arrows, so a 5-step diagram fits on one page
-       with its heading. */
+       Shorter arrows keep the sample sequence compact in print. */
     .flow-arrow { height: 16px; }
     .flow-arrow svg { height: 16px; }
     /* Optional: one section per page. Use it only for a guide with long sections.
