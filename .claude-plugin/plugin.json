@@ -1,10 +1,14 @@
 {
   "name": "knowledge-sharing",
-  "version": "0.2.2",
+  "version": "0.2.3",
   "description": "Skills that help engineers share knowledge: clear, print-ready technical guides written in ASD-STE100 Simplified Technical English.",
   "author": {
-    "name": "Rafael Escoto"
+    "name": "Rafael Escoto",
+    "url": "https://www.escoto.dev"
   },
+  "homepage": "https://github.com/Escoto/knowledge_sharing",
+  "repository": "https://github.com/Escoto/knowledge_sharing",
+  "documentationUrl": "https://github.com/Escoto/knowledge_sharing",
   "license": "MIT",
-  "keywords": ["documentation", "technical-writing", "ste100", "simplified-technical-english", "how-to", "manual", "training", "technical-instructions", "pdf", "onboarding"]
+  "keywords": ["documentation", "technical-writing", "ste100", "simplified-technical-english", "how-to", "manual", "notes", "technical-instructions", "pdf", "onboarding"]
 }

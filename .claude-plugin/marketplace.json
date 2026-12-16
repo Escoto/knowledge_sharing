@@ -1,5 +1,4 @@
 {
-  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
   "name": "knowledge-sharing",
   "description": "Skills that help engineers share knowledge with clear, simple documentation.",
   "owner": {
@@ -16,7 +15,8 @@
       },
       "homepage": "https://github.com/Escoto/knowledge_sharing",
       "source": "./",
-      "category": "documentation"
+      "category": "productivity",
+      "tags": ["documentation", "technical-writing", "ste100", "simplified-technical-english", "how-to", "manual", "notes", "technical-instructions", "pdf", "onboarding"]
     }
   ]
 }
